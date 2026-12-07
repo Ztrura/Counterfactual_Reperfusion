@@ -1,0 +1,11 @@
+outputs/
+data/
+cache/
+Memo.md
+*.pt
+*.safetensors
+__pycache__/
+*.pyc
+*.bak
+.DS_Store
+.env
