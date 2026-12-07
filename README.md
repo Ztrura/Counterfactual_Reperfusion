@@ -1,10 +1,10 @@
 # Counterfactual Deep Learning for Individualized Reperfusion Benefit Estimation from Routine Stroke Imaging
 
-This is the official code implementation of the **Multi-Task Multimodal Segmentation Network** proposed in the manuscript: "**Counterfactual Deep Learning for Individualized Reperfusion Benefit Estimation from Routine Stroke Imaging**".
+This is the official code implementation of the model proposed in the manuscript: "**Counterfactual Deep Learning for Individualized Reperfusion Benefit Estimation from Routine Stroke Imaging**".
 
 ## 📖 Overview
 
-We introduce a counterfactual deep learning framework based on a **Multi-Task Multimodal Segmentation Network** to estimate individualized reperfusion benefit directly from routine acute stroke imaging. By jointly modeling imaging features and patient-specific clinical metadata, the framework:
+We introduce a counterfactual deep learning framework based on a Multi-Task Multimodal Segmentation Network to estimate individualized reperfusion benefit directly from routine acute stroke imaging. By jointly modeling imaging features and patient-specific clinical metadata, the framework:
 
 - **Counterfactual Outcome Prediction:** Predicts individualized final infarct outcomes under both **Successful Reperfusion (SR)** and **Unsuccessful Reperfusion (UR)** scenarios.
 - **Individualized Benefit Estimation:** Quantifies the patient-specific treatment benefit by contrasting counterfactual predictions across reperfusion states.
@@ -56,7 +56,7 @@ nnUNetv2_extract_fingerprint -d 3 --verify_dataset_integrity
 nnUNetv2_plan_experiment -d 3 -c 3d_fullres
 ```
 
-Apply the plan override (See [`nnUNetPlans.json`](../configs/nnUNetPlans_reference.json) for the full reference plan.):
+Apply the plan override (See [`nnUNetPlans_reference.json`](../configs/nnUNetPlans_reference.json) for the reference plan):
 
 ```bash
 python scripts/configure_plans.py \
@@ -81,7 +81,7 @@ CUDA_VISIBLE_DEVICES=0 nnUNetv2_predict \
     -i "$nnUNet_raw/Dataset003/imagesTs" \
     -o "$nnUNet_results/Dataset003/ct_predictions" \
     -d 3 -c 3d_fullres -f all -select_modal --save_probabilities
-    
+  
 CUDA_VISIBLE_DEVICES=1 nnUNetv2_predict \
     -i "$nnUNet_raw/Dataset003/mr_imagesTs" \
     -o "$nnUNet_results/Dataset003/dwi_predictions" \
@@ -92,4 +92,4 @@ CUDA_VISIBLE_DEVICES=1 nnUNetv2_predict \
 
 If you find this code or our paper useful for your research, please star 🌟 this repository and cite our work (when BibTeX is available).
 
-This project builds on [nnU-Net v2](https://github.com/MIC-DKFZ/nnUNet) and [dynamic-network-architectures](https://github.com/MIC-DKFZ/dynamic-network-architectures). The fork retains the nnU-Net Python package name and command-line entry points. 
+This project builds on [nnU-Net v2](https://github.com/MIC-DKFZ/nnUNet) and [dynamic-network-architectures](https://github.com/MIC-DKFZ/dynamic-network-architectures). The fork retains the nnU-Net Python package name and command-line entry points.
