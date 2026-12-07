@@ -36,8 +36,6 @@ nnUNet_raw/
 
 See [`dataset_reference.json`](../configs/dataset_reference.json) for the reference `dataset.plan`. The `imagesTr`/`labelsTr`folders are used for training and preprocessing.`imagesTs`and`mr_imagesTs` are independent inference inputs. Both CT and DWI volumes were registered to a standard CT brain template and underwent artifact removal before being converted to the nnU-Net v2 format. These preprocessing procedures are performed externally to this repository.
 
-##### Example `dataset.json`
-
 #### Metadata sidecar
 
 For each `<case>_0000.nii.gz`, save `<case>_info.npy` alongside it. The file is a one-dimensional NumPy array with eight values in the order below:
