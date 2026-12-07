@@ -72,6 +72,12 @@ Start training:
 CUDA_VISIBLE_DEVICES=0 nnUNetv2_train 3 3d_fullres all -seed <SEED> -select_modal
 ```
 
+If data-loading workers crash during training, try reducing `nnUNet_n_proc_DA` (e.g., to `2`):
+
+```Shell
+nnUNet_n_proc_DA=2 CUDA_VISIBLE_DEVICES=0 nnUNetv2_train 3 3d_fullres all -seed <SEED> -select_modal
+```
+
 ## 📊 Inference
 
 Separate held-out test sets are reserved for independent evaluation.

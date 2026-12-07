@@ -335,4 +335,5 @@ if __name__ == '__main__':
     os.environ['MKL_NUM_THREADS'] = '1'
     os.environ['OPENBLAS_NUM_THREADS'] = '1'
     # multiprocessing.set_start_method("spawn")
+    multiprocessing.set_start_method("forkserver")
     run_training_entry()
